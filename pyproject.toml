@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoiceflow"
+version = "0.1.0"
+description = "Invoice and payment reconciliation API built with clean architecture"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic==1.18.5",
+    "fastapi[standard]==0.140.0",
+    "psycopg[binary]==3.3.4",
+    "pwdlib[argon2]==0.3.0",
+    "pydantic-settings==2.14.2",
+    "PyJWT==2.13.0",
+    "SQLAlchemy==2.0.51",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.1.1",
+    "ruff==0.16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
